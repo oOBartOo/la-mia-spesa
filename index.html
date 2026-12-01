@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16794b">
+  <meta name="description" content="La tua lista della spesa personale">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>La Mia Spesa</title>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div><div class="eyebrow">LA TUA LISTA PERSONALE</div><h1>🛒 La Mia Spesa</h1></div>
+      <button id="installBtn" class="install hidden">Installa app</button>
+    </header>
+
+    <section class="panel voice-panel">
+      <h2>🎙️ Aggiungi con la voce</h2>
+      <p>Premi il microfono e pronuncia più prodotti: “latte, pane, pasta e sei uova”.</p>
+      <div class="voice-row">
+        <button id="voiceBtn" class="mic" aria-label="Avvia dettatura">🎙️ Parla</button>
+        <span id="voiceStatus" class="muted">Puoi anche scrivere qui sotto.</span>
+      </div>
+      <textarea id="voiceText" rows="2" placeholder="Es. due litri di latte, pane, pasta e sei uova"></textarea>
+      <button id="addVoiceBtn" class="primary full">Aggiungi tutti i prodotti</button>
+    </section>
+
+    <section class="panel">
+      <h2>➕ Aggiungi un prodotto</h2>
+      <div class="form-grid">
+        <input id="productName" placeholder="Nome prodotto" autocomplete="off">
+        <select id="productCategory">
+          <option>Alimentari</option><option>Frutta e verdura</option><option>Carne e pesce</option>
+          <option>Latticini</option><option>Bevande</option><option>Igiene personale</option>
+          <option>Pulizia casa</option><option>Altro</option>
+        </select>
+        <input id="productPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Prezzo € (facoltativo)">
+      </div>
+      <button id="addProductBtn" class="primary full">Aggiungi alla lista</button>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>⭐ I miei prodotti abituali</h2><span id="usualCount" class="count"></span></div>
+      <div class="usual-add">
+        <input id="usualName" placeholder="Nuovo prodotto abituale">
+        <button id="saveUsualBtn" class="secondary">Salva</button>
+      </div>
+      <div id="usualList" class="usual-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>🧺 La lista della spesa</h2><span id="itemCount" class="count">0 prodotti</span></div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">Tutti</button>
+        <button class="filter" data-filter="todo">Da comprare</button>
+        <button class="filter" data-filter="done">Acquistati</button>
+      </div>
+      <div id="shoppingList" class="shopping-list"><div class="empty">La lista è vuota. Aggiungi il primo prodotto!</div></div>
+      <div class="totals">
+        <div><span>Totale previsto</span><strong id="total">€0,00</strong></div>
+        <div><span>Acquistati</span><strong id="bought">€0,00</strong></div>
+        <div><span>Da acquistare</span><strong id="remaining">€0,00</strong></div>
+      </div>
+      <button id="clearBtn" class="danger full">Svuota la lista</button>
+    </section>
+    <footer>La lista viene salvata su questo dispositivo. 🎉</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
